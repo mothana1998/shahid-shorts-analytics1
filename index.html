@@ -1,746 +1,2440 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="scroll-behavior: smooth;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clips & Profiles Analytics Dashboard</title>
-
-    <!-- Load the Tailwind CSS library for a modern, responsive design -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Load the Chart.js library to create dynamic charts -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <title>Shahid Shorts 360 Strategy - Scrollable Executive Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <style>
-      body {
-        font-family: 'Inter', sans-serif;
-      }
-      /* Custom styles for the cards and layout */
-      .card {
-        @apply bg-white rounded-xl shadow-lg p-6 border border-gray-200;
-      }
-      .card-header {
-        @apply flex flex-row items-center justify-between pb-4 mb-4 border-b border-gray-200;
-      }
-      .card-title {
-        @apply text-lg font-bold text-gray-900;
-      }
-      .stats-card {
-        @apply bg-white p-6 rounded-xl shadow-md flex items-center justify-between border border-gray-200;
-      }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #05070c;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* Ambient glowing circles background */
+        .ambient-glow-1 {
+            position: fixed;
+            top: 10%;
+            left: 5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: 10%;
+            right: 5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.05) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Sticky Glassmorphic Navigation Bar */
+        .sticky-navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 100;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            letter-spacing: 3px;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            font-size: 18px;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, #00f2fe 0%, #8b5cf6 100%);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-select {
+            background-color: #151d30;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            width: 320px;
+            transition: border-color 0.2s;
+        }
+
+        .slide-select:focus {
+            border-color: #00f2fe;
+        }
+
+        /* Scroll Progress Bar */
+        .progress-indicator-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-indicator-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00f2fe 0%, #8b5cf6 50%, #ec4899 100%);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Document Wrapper */
+        .report-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+            padding: 40px 20px;
+        }
+
+        /* Continuous Page Card styling */
+        .slide-container {
+            position: relative;
+            background-color: #0a0e1a;
+            background-image: 
+                radial-gradient(circle at 95% 5%, rgba(139, 92, 246, 0.08) 0%, transparent 40%), 
+                linear-gradient(180deg, #0a0e1a 0%, #060810 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            min-height: 550px;
+            padding: 45px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            scroll-margin-top: 100px; /* Offset for smooth scroll under sticky navbar */
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .slide-container:hover {
+            border-color: rgba(0, 242, 254, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Decorative gradient bar on top of page cards */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00f2fe 0%, #8b5cf6 50%, #ec4899 100%);
+        }
+
+        /* Standard Slide Header Styles */
+        .slide-title {
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid #00f2fe;
+            padding-left: 15px;
+        }
+
+        .slide-title span.category {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8b5cf6;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        /* Layout Grid and column elements */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .two-column.tiled > div {
+            background: rgba(21, 29, 48, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .two-column.highlight-numbers-layout {
+            align-items: center;
+        }
+
+        .two-column.highlight-numbers-layout > div:first-child {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 242, 254, 0.02);
+            border: 1px dashed rgba(0, 242, 254, 0.15);
+            border-radius: 16px;
+            padding: 35px;
+            height: 100%;
+        }
+
+        /* Responsive Grid Formats */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* Tile styles */
+        .tile {
+            background: rgba(21, 29, 48, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .tile .icon {
+            font-size: 26px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .tile h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+        }
+
+        .tile p {
+            font-size: 13.5px;
+            color: #94a3b8;
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+
+        /* Typography spacing rules */
+        h3 {
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        p.subtitle-hero {
+            color: #94a3b8;
+            font-size: 20px;
+            font-weight: 300;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            color: #cbd5e1;
+            font-size: 14.5px;
+            line-height: 1.55;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        li i {
+            color: #00f2fe;
+            margin-right: 12px;
+            margin-top: 4px;
+            font-size: 15px;
+        }
+
+        /* Theme Color Tags */
+        .accent-teal { color: #00f2fe; }
+        .accent-purple { color: #a78bfa; }
+        .accent-orange { color: #ff823a; }
+        .accent-pink { color: #ec4899; }
+        .accent-coral { color: #f43f5e; }
+
+        /* KPI Display Elements */
+        .number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #00f2fe 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .number-label {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Table Styles */
+        .table-layout {
+            width: 100%;
+            background: rgba(21, 29, 48, 0.4);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .table-layout table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-layout th, 
+        .table-layout td {
+            padding: 12px 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .table-layout th {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #8b5cf6;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table-layout tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-layout td {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .table-layout td.metric-val {
+            font-weight: 700;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Standard Slide Footer */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .slide-footer span.brand-marker {
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        /* Title Layout configurations */
+        .title-layout {
+            text-align: center;
+            margin: auto;
+            width: 100%;
+        }
+
+        .title-layout h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 25px;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .meta-item {
+            text-align: left;
+        }
+
+        .meta-item .label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+
+        .meta-item .value {
+            font-size: 13.5px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        /* Insight container box rules */
+        .insight-box {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .insight-box h4 {
+            color: #a78bfa;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .insight-box p {
+            font-size: 13.5px;
+            margin-bottom: 0;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Dynamic Bar Chart Configurations */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar .label {
+            color: #94a3b8;
+            flex: 0 0 140px;
+            font-weight: 600;
+            font-size: 13.5px;
+            text-align: right;
+        }
+
+        .bar .bar-inner {
+            background-color: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            flex-grow: 1;
+            height: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+        }
+
+        .bar .bar-fill {
+            align-items: center;
+            border-radius: 6px;
+            color: white;
+            display: flex;
+            font-size: 13px;
+            font-weight: 700;
+            height: 100%;
+            justify-content: flex-end;
+            padding-right: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Doughnut charts styling */
+        .doughnut-chart-container {
+            align-items: center;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .doughnut-chart {
+            border-radius: 50%;
+            height: 180px;
+            width: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .doughnut-hole {
+            background-color: #0a0e1a;
+            border-radius: 50%;
+            height: 110px;
+            width: 110px;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .legend li {
+            align-items: center;
+            color: #cbd5e1;
+            display: flex;
+            font-size: 13.5px;
+            margin-bottom: 0;
+        }
+
+        .legend .color-box {
+            border-radius: 3px;
+            height: 16px;
+            margin-right: 10px;
+            width: 16px;
+        }
+
+        /* Arabic Text Elements styling */
+        .arabic-emphasis {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            direction: rtl;
+            text-align: right;
+            background: rgba(244, 63, 94, 0.08);
+            border-right: 4px solid #f43f5e;
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+            color: #f1f5f9;
+            margin: 12px 0;
+            font-weight: 500;
+            line-height: 1.6;
+            font-size: 14.5px;
+        }
+
+        /* Metadata Badges styling */
+        .metadata-tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-tag {
+            background: rgba(0, 242, 254, 0.07);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #00f2fe;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-tag.inactive {
+            background: rgba(244, 63, 94, 0.05);
+            border: 1px dashed rgba(244, 63, 94, 0.3);
+            color: #f43f5e;
+        }
+
+        /* System Audit Cause cards */
+        .cause-card {
+            background: rgba(21, 29, 48, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .cause-num {
+            background: linear-gradient(135deg, #00f2fe 0%, #8b5cf6 100%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #ffffff;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        /* Matrix and comparison table designs */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(21, 29, 48, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .comparison-table th {
+            background: rgba(0, 242, 254, 0.03);
+            color: #00f2fe;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .metric-dual-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: space-around;
+        }
+
+        /* Strategic Pillars designs */
+        .pillar-card {
+            background: rgba(21, 29, 48, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 4px solid #00f2fe;
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pillar-card:nth-child(2) { border-top-color: #8b5cf6; }
+        .pillar-card:nth-child(3) { border-top-color: #ec4899; }
+        .pillar-card:nth-child(4) { border-top-color: #ff823a; }
+
+        .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pillar-num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            opacity: 0.6;
+        }
+
+        /* Release timeline workflow styles */
+        .timeline-container {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .timeline-step {
+            background: rgba(21, 29, 48, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 24px;
+            height: 24px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .timeline-step:nth-child(1)::before { content: '1'; background: #00f2fe; }
+        .timeline-step:nth-child(2)::before { content: '2'; background: #8b5cf6; }
+        .timeline-step:nth-child(3)::before { content: '3'; background: #ec4899; }
+
+        /* Media queries for fluid responsive sizing on tablet/mobile views */
+        @media (max-width: 900px) {
+            .sticky-navbar {
+                padding: 12px 15px;
+            }
+            .slide-select {
+                width: 220px;
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .timeline-container {
+                grid-template-columns: 1fr;
+            }
+            .slide-container {
+                padding: 30px 20px;
+            }
+            .slide-title {
+                font-size: 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased min-h-screen p-4 sm:p-8">
-    <div class="container mx-auto max-w-7xl">
-        <header class="mb-8">
-            <img
-                src="https://placehold.co/1200x200/059669/ffffff?text=Data+Visualization+Dashboard"
-                alt="A professional data visualization banner"
-                class="w-full h-48 object-cover rounded-xl shadow-lg"
-            />
-            <div class="mt-8 text-center">
-                <h1 class="text-4xl font-extrabold text-gray-900">
-                    Clips & Profiles Analytics
-                </h1>
-                <p class="mt-2 text-lg text-gray-500">
-                    Comprehensive overview of content performance
-                </p>
-            </div>
-        </header>
+<body>
 
-        <!-- Key Metrics Section -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <div class="stats-card">
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase">Total Clips</h3>
-                    <p class="mt-1 text-2xl font-bold text-gray-900">1,333</p>
-                </div>
-                <div class="text-emerald-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4l2 3h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2z" /></svg>
-                </div>
-            </div>
-            <div class="stats-card">
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase">Total Profiles</h3>
-                    <p class="mt-1 text-2xl font-bold text-gray-900">45</p>
-                </div>
-                <div class="text-emerald-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                </div>
-            </div>
-            <div class="stats-card">
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase">Total Views</h3>
-                    <p class="mt-1 text-2xl font-bold text-gray-900">3.3M</p>
-                </div>
-                <div class="text-emerald-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></svg>
-                </div>
-            </div>
-            <div class="stats-card">
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase">Watched Clicks</h3>
-                    <p class="mt-1 text-2xl font-bold text-gray-900">38,325</p>
-                </div>
-                <div class="text-emerald-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                </div>
-            </div>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Sticky Glassmorphic Navigation Bar -->
+    <div class="sticky-navbar">
+        <div class="brand-container">
+            <span class="brand-logo">SHAHID <span class="accent-teal">SHORTS</span></span>
+            <span class="brand-badge">360 strategy</span>
         </div>
-
-        <!-- Charts Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
-            <!-- Top 10 Total Views Chart -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Top 10 Profiles by Total Views</h2>
-                </div>
-                <canvas id="topViewsChart"></canvas>
-            </div>
-            <!-- Average Views Per Clip Chart -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Average Views Per Clip</h2>
-                </div>
-                <canvas id="avgViewsChart"></canvas>
-            </div>
-            <!-- Top 10 Watched Clicks Chart -->
-            <div class="card lg:col-span-2">
-                <div class="card-header">
-                    <h2 class="card-title">Top 10 Profiles by Watched Clicks</h2>
-                </div>
-                <canvas id="watchedClicksChart"></canvas>
-            </div>
+        <div class="nav-controls">
+            <select class="slide-select" id="slideSelector" onchange="jumpToSlide(this.value)">
+                <!-- Options populated dynamically via JavaScript -->
+            </select>
         </div>
-
-        <!-- Tables Section - back to back -->
-        <!-- Top 10 Profiles by Total Views Table -->
-        <div class="card mb-6">
-            <div class="card-header">
-                <h2 class="card-title">Top 10 Profiles by Total Views</h2>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Clips</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Views</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Watched Clicks</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        <!-- Top 10 data from the original list -->
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">108</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,283,406</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">19,508</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">2</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Fareed Season 3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">39</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">325,314</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">5,005</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Zawja Waheda La Takfi Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">30</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">135,782</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">997</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">4</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Al Ameel</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">39</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">114,719</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,373</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Qalam Rasas Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">19</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">113,806</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">804</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">6</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Min Share’ Al Haram Ela... Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">52</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">107,690</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">760</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">7</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Kollona Iyal Qrayya</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">32</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">90,011</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">462</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">8</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Haq Arab Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">15</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">88,055</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">520</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">9</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">Al Qadar</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">44</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">86,075</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">600</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">10</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">Banat Al Thanawi</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">38</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">74,535</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">682</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- New location for Bottom 10 Profiles by Total Views Chart -->
-        <div class="card mb-6">
-            <div class="card-header">
-                <h2 class="card-title">Bottom 10 Profiles by Total Views</h2>
-            </div>
-            <canvas id="bottomViewsChart"></canvas>
-        </div>
-
-        <!-- Bottom 10 Profiles by Total Views Table -->
-        <div class="card mb-12">
-            <div class="card-header">
-                <h2 class="card-title">Bottom 10 Profiles by Total Views</h2>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Clips</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Views</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Watched Clicks</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">AVG Views</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        <!-- Updated data for the bottom 10 profiles with AVG Views-->
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Ragel We Set Settat Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">30</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">13,708</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">154</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">457</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">2</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Wlad Badee'a Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">32</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">13,158</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">82</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">411</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Top Chef Season 8</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">11,421</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">118</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">2,284</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">4</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Horouj</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">13</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">11,400</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">113</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">877</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">The Master</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">12</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">9,590</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">94</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">799</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">6</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Gamgoum Wa Bimbim: Al Sharika Al Almaniya Li Mokafahat Al Khawareq</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">4,657</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">64</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">931</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">7</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Taj</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">2,992</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">11</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">598</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">8</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Tash: Al Awda Season 19</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">16</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">2,108</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">14</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">132</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">9</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">El Atawla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,805</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">48</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">602</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">10</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">Aa Amal Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">542</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">7</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">181</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- New card for Most Clips by Watched Clicks Table -->
-        <div class="card mb-12">
-            <div class="card-header">
-                <h2 class="card-title">Top Clips by Watched Clicks</h2>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Profile Name</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Clip Name</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Media Played</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Likes</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Watched Clicks</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Shares</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Comments</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">خطة ليلى</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">154,992</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">550</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">3,990</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">346</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">2</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">2</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">الشغل لسا ما انتهى</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">60,889</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">151</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,283</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">92</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">وريث العيلة الثاني!</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">51,485</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">179</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,269</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">34</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">6</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">4</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">الذكريات الحلوة</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">40,287</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">216</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,221</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">118</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">7</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Fareed Season 3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">سينان عرف ان سيران راحت لفريد</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">85,790</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">176</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1,015</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">71</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">6</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">ليلى تحوال المساعدة</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">26,585</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">180</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">965</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">57</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">3</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">7</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">خطة نور المحكمة</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">60,535</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">126</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">816</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">31</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">4</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">8</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">٤ ساعات حكي</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">55,406</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">164</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">674</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">33</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">4</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">9</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">مشهد رومانسي ❤️‍</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">22,916</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">87</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">535</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">51</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">0</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">10</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Fareed Season 3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">اول ليلة لسينان و سيران</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">17,820</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">55</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">475</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">31</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">11</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">لازم نحل القصة ❌</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">30,768</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">80</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">464</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">32</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">6</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">12</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Shatti Ya Beirut</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">مشهد رومانسي ❤️‍</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">30,757</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">54</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">412</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">12</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">13</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">نور معصبة على الكل</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">19,126</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">74</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">399</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">13</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">14</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Fareed Season 3</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">فريد قرر الزواج</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">27,501</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">81</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">393</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">16</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">15</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">الم الماضي و الحاضر</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">17,119</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">27</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">389</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">12</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">16</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">صدمة جديدة من ليلى</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">17,145</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">73</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">385</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">6</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">17</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">نور بتتحكم في مالي و تتذكر ابنها</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">12,444</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">53</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">361</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">22</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">18</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Leyla</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">نور هي اللي قتلت مرت أبي!</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">13,549</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">41</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">356</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">1</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">19</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">Haq Arab Season 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">دجال ولى شيخ؟</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">48,845</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">70</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">350</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">7</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-500 text-right">2</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- New card for Insights and Analysis -->
-        <div class="card mb-12">
-            <h2 class="text-xl font-bold text-gray-900 border-b border-gray-200 pb-4 mb-4">Strategy and Insights</h2>
-
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">The Big Picture</h3>
-            <p class="text-sm text-gray-600 mb-4">
-                "Layla" is an absolute beast. It's so far ahead of everything else that it's in a league of its own for views and clicks. The other top titles are doing okay, but there's a huge cliff between the top 10 and the bottom 10. The stuff at the bottom just isn't getting seen or clicked, so we need to figure out why. We should focus on what makes the big hits work and stop wasting time on the flops.
-            </p>
-
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">What's Working (The Top Titles)</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
-                <li class="mb-2">
-                    Leyla is Insane: With over 1.28 million views and 19,508 clicks, "Leyla" is a massive success. This one title is driving a ton of our traffic. We need to study it to understand what's connecting with people.
-                </li>
-                <li class="mb-2">
-                    Views vs. Clicks are Weird: Some titles like "Fareed Season 3" get a lot of views, but their clicks aren't as high as "Leyla's" when you compare them. This means people are watching the clips, but "Leyla" is doing a better job of making them want to watch the whole thing.
-                </li>
-                <li class="mb-2">
-                    More Clips Don't Always Mean More Views: "Min Share’ Al Haram Ela... Season 1" has 52 clips, but titles with fewer clips like "Fareed Season 3" have way more views. This proves it's not about how many clips you make, but how good they are.
-                </li>
-                <li class="mb-2">
-                    Single clips can be huge: The clip "خطة ليلى" from the "Leyla" profile has nearly 4,000 watched clicks by itself. This shows that a single, well-chosen moment can be a massive success and deserves a lot of attention.
-                </li>
-            </ul>
-
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">What's Not Working (The Bottom Titles)</h3>
-            <p class="text-sm text-gray-600 mb-2">
-                The bottom 10 is in rough shape.
-            </p>
-            <ul class="list-disc list-inside text-sm text-gray-600 ml-4">
-                <li class="mb-2">
-                    Nobody's Watching: The views drop off a cliff. The last place title, "Aa Amal Season 1," only has 542 views. That's a huge problem.
-                </li>
-                <li class="mb-2">
-                    Nobody's Clicking: Engagement is a joke. "Aa Amal Season 1" has only 7 clicks. The content isn't grabbing anyone enough to make them want to see more.
-                </li>
-                <li class="mb-2">
-                    We're Wasting Time: Titles like "Wlad Badee'a Season 1" have 32 clips but very few views. The effort to make those clips is being wasted because nobody is watching them.
-                </li>
-            </ul>
-
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">My Suggestions</h3>
-            <p class="text-sm text-gray-600 mb-2">
-                Here's what we should do next:
-            </p>
-            <ol class="list-decimal list-inside text-sm text-gray-600 ml-4">
-                <li class="mb-2">
-                    Figure out what makes "Leyla" so good. Let's break down its best clips. What are the key moments? Can we copy that for other shows? This is our biggest opportunity.
-                </li>
-                <li class="mb-2">
-                    Stop making so many clips. For new content, let's make fewer, better clips. We should test a few different kinds of clips to see which ones get the most clicks before we go all in.
-                </li>
-                <li class="mb-2">
-                    Promote the clips that suck. The low-performing titles aren't getting seen. We need to try new ways to promote them, maybe on social media or by showing them next to our popular content.
-                </li>
-                <li class="mb-2">
-                    Keep an eye on the numbers. Let's start tracking this stuff in real-time. If a new title is a flop early on, we should know right away so we can change our strategy instead of just making more clips that no one watches.
-                </li>
-            </ol>
-            <p class="text-sm text-gray-600 mt-4">
-                We need to be smarter about our content, learn from our big wins, and stop throwing clips at the wall to see what sticks.
-            </p>
+        <div class="progress-indicator-container">
+            <div class="progress-indicator-bar" id="progressBar"></div>
         </div>
     </div>
 
+    <!-- Core Report Wrapper containing the stacked cards -->
+    <div class="report-wrapper">
+        
+        <!-- SLIDE 1: TITLE PAGE -->
+        <div class="slide-container" id="slide1">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                <span style="letter-spacing: 4px; font-weight: 800; font-family: 'Poppins', sans-serif; color: #ffffff;">SHAHID <span class="accent-teal">SHORTS</span></span>
+                <span style="font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 1.5px;">STRATEGIC INITIATIVE</span>
+            </div>
+
+            <div class="title-layout">
+                <h1>Shahid Shorts <span class="title-gradient">360 Strategy</span></h1>
+                <p class="subtitle-hero">Transforming Shorts into a Discovery, Engagement &amp; Conversion Engine</p>
+                
+                <div class="meta-container">
+                    <div class="meta-item">
+                        <div class="label">Prepared By</div>
+                        <div class="value">Mothana Hasanat</div>
+                    </div>
+                    <div class="meta-item" style="border-left: 1px solid rgba(255,255,255,0.1); padding-left: 40px;">
+                        <div class="label">Department</div>
+                        <div class="value">QC / Strategic Initiative</div>
+                    </div>
+                    <div class="meta-item" style="border-left: 1px solid rgba(255,255,255,0.1); padding-left: 40px;">
+                        <div class="label">Platform</div>
+                        <div class="value accent-teal">Shahid VIP</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 1 of 35 — Executive Overview</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 2: PROJECT OBJECTIVE -->
+        <div class="slide-container" id="slide2">
+            <h2 class="slide-title">Project Objective <span class="category">Goals</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column tiled">
+                    <div>
+                        <h3>Strategic Optimization</h3>
+                        <p>To optimize Shahid Shorts and transform it from a basic video-clip feature into a highly sophisticated platform tool designed to act as an engine for:</p>
+                        <ul>
+                            <li><i class="fa-solid fa-compass"></i><strong>Content Discovery</strong> — Unearthing buried catalog gems.</li>
+                            <li><i class="fa-solid fa-heart"></i><strong>User Engagement</strong> — Elevating active session time.</li>
+                            <li><i class="fa-solid fa-star"></i><strong>Title Promotion</strong> — Driving awareness of key releases.</li>
+                            <li><i class="fa-solid fa-ticket"></i><strong>Conversion</strong> — Funneling short-form attention to long-form plays.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Why This Project Matters</h3>
+                        <p>Short-form video has globally become the primary consumer baseline behavior.</p>
+                        <p>Global platforms like <span class="accent-teal">TikTok</span>, <span class="accent-purple">Instagram Reels</span>, and <span class="accent-pink">YouTube Shorts</span> have altered the fundamentals of entertainment acquisition.</p>
+                        <div class="insight-box" style="margin-top: 10px;">
+                            <h4>The OTT Paradigm Shift</h4>
+                            <p>Modern streaming networks can no longer rely purely on passive browsing. Passive scrolling must be captured and actively converted to premium views.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 2 of 35 — Project Scope</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 3: WHY SHORTS MATTER FOR OTT -->
+        <div class="slide-container" id="slide3">
+            <h2 class="slide-title">Why Shorts Matter for OTT <span class="category">Business Functions</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-4">
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-magnifying-glass accent-teal"></i></div>
+                        <h3>1. Discovery</h3>
+                        <p>Forces organic unearthing of deep catalog titles that users wouldn't normally search manually.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-bolt accent-purple"></i></div>
+                        <h3>2. Engagement</h3>
+                        <p>Substantially drives daily app opens, extends standard session duration, and ups play frequency.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-user-check accent-pink"></i></div>
+                        <h3>3. Retention</h3>
+                        <p>Minimizes subscriber churn by serving high-impact, snackable entertainment instantly.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-funnel-dollar accent-orange"></i></div>
+                        <h3>4. Conversion</h3>
+                        <p>Acts as an acquisition funnel: <span class="accent-teal">Short</span> → <span class="accent-purple">Show Page</span> → <span class="accent-pink">Episode Play</span>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 3 of 35 — Strategic Value</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 4: EXECUTIVE SUMMARY -->
+        <div class="slide-container" id="slide4">
+            <h2 class="slide-title">Executive Summary <span class="category">Core Audit</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>Key Findings Overview</h3>
+                        <p>Based on our deep analytical audit of internal Shahid performance data, we have mapped out 4 critical structural findings that dictate the roadmap of this strategy.</p>
+                        <div class="insight-box" style="margin-top: 20px;">
+                            <h4>Primary Objective</h4>
+                            <p>Transition Shahid from a brute volume publisher into an optimized, high-conversion discovery platform.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <ul style="gap: 5px;">
+                            <li style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 12px; flex-direction: column;">
+                                <span style="font-weight: 700; color: #00f2fe; margin-bottom: 3px; font-size: 15px;">Finding 1: Strong Inventory Scale</span>
+                                <p style="font-size: 13.5px; margin-bottom: 0;">Shahid has successfully curated an impressively massive baseline archive of Shorts content.</p>
+                            </li>
+                            <li style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 12px; flex-direction: column; margin-top: 8px;">
+                                <span style="font-weight: 700; color: #a78bfa; margin-bottom: 3px; font-size: 15px;">Finding 2: Operational Optimization Gap</span>
+                                <p style="font-size: 13.5px; margin-bottom: 0;">While publishing output speed is high, metadata and operational hook optimization remain weak.</p>
+                            </li>
+                            <li style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 12px; flex-direction: column; margin-top: 8px;">
+                                <span style="font-weight: 700; color: #ec4899; margin-bottom: 3px; font-size: 15px;">Finding 3: Winner Concentration</span>
+                                <p style="font-size: 13.5px; margin-bottom: 0;">An extremely small tier of high-performing "super-shorts" drive almost all organic views.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 4 of 35 — Executive Findings</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 5: SHAHID CURRENT SHORTS OVERVIEW -->
+        <div class="slide-container" id="slide5">
+            <h2 class="slide-title">Current Shorts Overview <span class="category">Audit Metrics</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <div class="table-layout">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Core Dataset Metric</th>
+                                        <th style="text-align: right;">Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Active Shorts Inventory</td>
+                                        <td class="metric-val" style="text-align: right; color:#00f2fe;">46,415</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Analyzed Shorts Sample Set</td>
+                                        <td class="metric-val" style="text-align: right;">8,707</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Completed Video Views</td>
+                                        <td class="metric-val" style="text-align: right; color:#a78bfa;">9.23M</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Watched Action Clicks</td>
+                                        <td class="metric-val" style="text-align: right;">71,388</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Average Shorts Watched per Session</td>
+                                        <td class="metric-val" style="text-align: right; color:#ec4899;">6.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Average Active Session Duration</td>
+                                        <td class="metric-val" style="text-align: right;">72.5 sec</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; justify-content: center;">
+                        <h3>Initial Audit Diagnostics</h3>
+                        <p>Shahid has established a massive baseline footprint with a robust publishing pipeline, laying an excellent foundation of sheer scale.</p>
+                        <div class="insight-box">
+                            <h4>The core challenge</h4>
+                            <p>Brute-force library scale is currently failing to translate into high-efficiency viewer performance. The system needs refinement, not additional volume.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 5 of 35 — Quantitative Overview</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 6: INVENTORY ANALYSIS -->
+        <div class="slide-container" id="slide6">
+            <h2 class="slide-title">Inventory Analysis <span class="category">Volume Vs Value</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column highlight-numbers-layout">
+                    <div>
+                        <div class="number">46,415</div>
+                        <div class="number-label">Active Shorts in Platform Library</div>
+                    </div>
+                    <div>
+                        <h3>Is Brute-Force Scale Useful?</h3>
+                        <p>At first glance, owning an active catalog of over 46,000 shorts is highly impressive and suggests a powerful production pipeline.</p>
+                        <p>However, digital platform analytics dictate that massive scale alone does not automatically drive user value or product ROI.</p>
+                        <div class="insight-box" style="margin-top: 20px;">
+                            <h4>Our Core Investigation Mandate</h4>
+                            <p style="color: #ffffff; font-weight: 600;">Are all active assets producing strategic retention value, or are we structurally overproducing dead weight?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 6 of 35 — Scale Evaluation</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 7: THE OVERPRODUCTION PROBLEM -->
+        <div class="slide-container" id="slide7">
+            <h2 class="slide-title">The Overproduction Problem <span class="category">Performance Deficit</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column highlight-numbers-layout">
+                    <div>
+                        <div class="metric-dual-container">
+                            <div style="text-align: center;">
+                                <div class="number" style="font-size: 70px;">1,061</div>
+                                <div class="number-label" style="font-size: 12px;">Mean Average Views</div>
+                            </div>
+                            <div style="text-align: center; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 30px;">
+                                <div class="number accent-orange" style="font-size: 70px; background: none; -webkit-text-fill-color: initial;">36</div>
+                                <div class="number-label" style="font-size: 12px; color: #ff823a;">Median Views</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 25px; text-align: center;">
+                            <p style="color: #ff823a; font-weight: 700; margin-bottom: 0; font-size: 16px;">Massive Structural View Gap Identified</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Diagnosing the Analytical Gap</h3>
+                        <p>The gap between the <strong>mean views (1,061)</strong> and the <strong>median views (36)</strong> is exceptionally massive, exposing a highly distorted performance curve.</p>
+                        <p>This reveals that the absolute majority of published assets generated negligible viewership, while overall metrics are skewed upwards by a handful of outliers.</p>
+                        <div class="insight-box">
+                            <h4>The Structural Problem</h4>
+                            <p>Current publishing incentives prioritize volume over performance: <span class="accent-orange">"How many assets can we push?"</span> instead of <span class="accent-teal">"How many successful assets did we launch?"</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 7 of 35 — Distribution Variance</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 8: WINNER CONCENTRATION -->
+        <div class="slide-container" id="slide8">
+            <h2 class="slide-title">Winner Concentration <span class="category">Traffic Audit</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center;">
+                    <div>
+                        <h3>Extremely High Skew Curve</h3>
+                        <p>The audit of total views confirms a massive concentration of viewership among a tiny percentage of active assets:</p>
+                        <ul>
+                            <li><i class="fa-solid fa-trophy accent-teal"></i><strong>Top 10 Shorts</strong> — Command <strong>~20.5%</strong> of entire views.</li>
+                            <li><i class="fa-solid fa-crown accent-purple"></i><strong>Top 100 Shorts</strong> — Direct nearly half of traffic at <strong>~46.3%</strong>.</li>
+                            <li><i class="fa-solid fa-fire accent-pink"></i><strong>Top 500 Shorts</strong> — Dominate practically all scale at <strong>~80.5%</strong>.</li>
+                        </ul>
+                        <div class="insight-box" style="margin-top: 10px; background: rgba(0, 242, 254, 0.02); border-color: rgba(0, 242, 254, 0.1);">
+                            <h4 style="color: #00f2fe;">The Imperative Strategy</h4>
+                            <p>Rather than flooding the algorithm with flat content, Shahid must find winners early, double down on hot elements, and stop losers quickly.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="chart-container">
+                            <div class="bar">
+                                <div class="label">Top 10 Shorts</div>
+                                <div class="bar-inner"><div class="bar-fill" style="width: 20.5%; background: linear-gradient(90deg, #00f2fe, #00b4d8);">20.5%</div></div>
+                            </div>
+                            <div class="bar">
+                                <div class="label">Top 100 Shorts</div>
+                                <div class="bar-inner"><div class="bar-fill" style="width: 46.3%; background: linear-gradient(90deg, #00f2fe, #8b5cf6);">46.3%</div></div>
+                            </div>
+                            <div class="bar">
+                                <div class="label">Top 500 Shorts</div>
+                                <div class="bar-inner"><div class="bar-fill" style="width: 80.5%; background: linear-gradient(90deg, #8b5cf6, #ec4899);">80.5%</div></div>
+                            </div>
+                            <div class="bar">
+                                <div class="label" style="color: #64748b;">Remaining ~8,200</div>
+                                <div class="bar-inner"><div class="bar-fill" style="width: 19.5%; background: #1e293b;">19.5%</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 8 of 35 — Outlier Domination</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 9: SHORTS DURATION ANALYSIS -->
+        <div class="slide-container" id="slide9">
+            <h2 class="slide-title">Shorts Duration Analysis <span class="category">Asset Architecture</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center;">
+                    <div>
+                        <div class="doughnut-chart-container">
+                            <div class="doughnut-chart" style="background: conic-gradient(#00f2fe 0% 53.91%, #8b5cf6 53.91% 98.55%, #ec4899 98.55% 100%);">
+                                <div class="doughnut-hole"></div>
+                            </div>
+                            <ul class="legend">
+                                <li><div class="color-box" style="background-color: #00f2fe;"></div>&lt; 60 Sec (53.91%)</li>
+                                <li><div class="color-box" style="background-color: #8b5cf6;"></div>1 - 3 Min (44.64%)</li>
+                                <li><div class="color-box" style="background-color: #ec4899;"></div>&gt; 3 Min (1.45%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Traditional Clips vs Native Shorts</h3>
+                        <p>The largest underlying concentration bucket lies in standard durations of <strong>1 to 1.5 minutes (11,803 active assets)</strong>.</p>
+                        <p>Nearly <strong>half (46%)</strong> of existing content behaves structurally like classic television cuts rather than modern native shorts.</p>
+                        <div class="insight-box">
+                            <h4>Direct Retention Dangers</h4>
+                            <p>Extended, unoptimized cuts inevitably suffer from significantly lower completion metrics, rapid drops in user attention, and shallow session depth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 9 of 35 — Creative Duration Audit</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 10: SESSION BEHAVIOR ANALYSIS -->
+        <div class="slide-container" id="slide10">
+            <h2 class="slide-title">Session Behavior Analysis <span class="category">Consumer Mechanics</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column highlight-numbers-layout">
+                    <div>
+                        <div class="metric-dual-container">
+                            <div style="text-align: center;">
+                                <div class="number">12s</div>
+                                <div class="number-label">Avg Focus Per Short</div>
+                            </div>
+                            <div style="text-align: center; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 40px;">
+                                <div class="number accent-pink" style="background: none; -webkit-text-fill-color: initial;">3s</div>
+                                <div class="number-label" style="color: #ec4899;">The Critical Hook Window</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>The 3-Second Retention Rule</h3>
+                        <p>Audiences consume an average of <strong>6 shorts across 72.5 seconds</strong>. This means users allocate ~12 seconds of focus per clip before interacting.</p>
+                        <p>Consequently, the choice to skip or stay is finalized within the first <strong>2 to 3 seconds</strong> of playback.</p>
+                        <div class="insight-box" style="border-color: rgba(0, 242, 254, 0.2); background: rgba(0, 242, 254, 0.02);">
+                            <h4 style="color: #00f2fe;">The Optimization Imperative</h4>
+                            <p>To retain dynamic attention, production must heavily prioritize: Hook Optimization, Curated First-Frame Thumbnails, and High-Energy Initial 3-Second Edits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 10 of 35 — Attention Metrics</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: CTR ANALYSIS -->
+        <div class="slide-container" id="slide11">
+            <h2 class="slide-title">CTR Analysis <span class="category">Conversion Data</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column highlight-numbers-layout">
+                    <div>
+                        <div style="text-align: center;">
+                            <div class="number accent-pink" style="font-size: 86px; background: none; -webkit-text-fill-color: initial;">0.77%</div>
+                            <div class="number-label" style="color: #ec4899;">Average Click-Through Rate</div>
+                        </div>
+                        
+                        <div class="arabic-emphasis">
+                            يعني من كل 1000 مشاهدة: فقط 7-8 مستخدمين يضغطون لمتابعة المحتوى الكامل بعد مشاهدة الشورت.
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Why Conversion Metrics Are Critical</h3>
+                        <p>In OTT platforms, short-form video is not an end in itself; its primary business objective is to <strong>drive users into long-form consumption</strong>.</p>
+                        <p>When the conversion funnel sits at an unoptimized 0.77%, it leads directly to:</p>
+                        <ul>
+                            <li><i class="fa-solid fa-triangle-exclamation accent-pink"></i><strong>Weak Discovery Funnel:</strong> Users drop out without exploring.</li>
+                            <li><i class="fa-solid fa-link-slash accent-orange"></i><strong>Low Business ROI:</strong> Valuable content isn't converted to session watch time.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 11 of 35 — Click-Through Audits</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 12: GENRE ANALYSIS (SHAHID) -->
+        <div class="slide-container" id="slide12">
+            <h2 class="slide-title">Genre Analysis — Shahid <span class="category">Inventory Split</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center;">
+                    <div>
+                        <div class="table-layout">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Primary Genre</th>
+                                        <th style="text-align: right;">Shorts Count</th>
+                                        <th style="text-align: right;">Share %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight: 600;"><i class="fa-solid fa-masks-theater accent-purple" style="margin-right: 8px;"></i> Drama</td>
+                                        <td class="metric-val" style="text-align: right; color:#00f2fe;">29,862</td>
+                                        <td style="text-align: right; color: #00f2fe; font-weight: bold;">64.3%</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600;"><i class="fa-solid fa-film accent-teal" style="margin-right: 8px;"></i> Kuwaiti Drama/Comedy</td>
+                                        <td class="metric-val" style="text-align: right;">12,312</td>
+                                        <td style="text-align: right; color: #94a3b8;">26.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600;"><i class="fa-solid fa-utensils accent-orange" style="margin-right: 8px;"></i> Cooking</td>
+                                        <td class="metric-val" style="text-align: right;">8,584</td>
+                                        <td style="text-align: right; color: #94a3b8;">18.4%</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600;"><i class="fa-solid fa-newspaper accent-pink" style="margin-right: 8px;"></i> Current Affairs</td>
+                                        <td class="metric-val" style="text-align: right;">6,291</td>
+                                        <td style="text-align: right; color: #94a3b8;">13.5%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>The Drama Hegemony</h3>
+                        <p>Drama content overwhelmingly dominates the Shahid Shorts archive. This concentration represents both a massive built-in strength and a structural vulnerability.</p>
+                        
+                        <div class="grid-2" style="margin-top: 10px;">
+                            <div style="background: rgba(0, 242, 254, 0.02); border: 1px solid rgba(0, 242, 254, 0.1); padding: 12px; border-radius: 8px;">
+                                <span style="color: #00f2fe; font-weight: 700; font-size: 13px; display: block; margin-bottom: 3px;">Platform Advantage</span>
+                                <p style="font-size: 12px; line-height: 1.4; margin-bottom: 0; color: #cbd5e1;">Drama naturally drives hooks via high-impact conflicts, betrayal narratives, and suspenseful cliffhangers.</p>
+                            </div>
+                            <div style="background: rgba(244, 63, 94, 0.02); border: 1px solid rgba(244, 63, 94, 0.1); padding: 12px; border-radius: 8px;">
+                                <span style="color: #f43f5e; font-weight: 700; font-size: 13px; display: block; margin-bottom: 3px;">Strategic Risk</span>
+                                <p style="font-size: 12px; line-height: 1.4; margin-bottom: 0; color: #cbd5e1;">Extreme over-reliance on a single genre leaves other demographic demands unfulfilled, reducing platform diversity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 12 of 35 — Library Genre Map</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 13: GENRE ANALYSIS (GLOBAL BENCHMARK) -->
+        <div class="slide-container" id="slide13">
+            <h2 class="slide-title">Genre Analysis — Global Benchmark <span class="category">Performance Map</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center;">
+                    <div>
+                        <h3>Global Short-Form Landscape</h3>
+                        <p>Analysis of global giants like <strong>TikTok</strong> and <strong>Instagram Reels</strong> reveals a highly consolidated ranking of content segments that drive maximum retention.</p>
+                        <div class="insight-box" style="border-left: 4px solid #8b5cf6;">
+                            <h4>The Unified Success Factor</h4>
+                            <p style="color: #e2e8f0; font-weight: 500;">Regardless of the industry, winning global content shares a fundamental metric: the power to generate a <strong>near-instantaneous, strong emotional reaction</strong>.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="table-layout">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Genre Segment</th>
+                                        <th style="text-align: right;">Global Performance Index</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">Drama &amp; Narrative Highlights</td>
+                                        <td style="text-align: right; font-weight: bold; color: #f43f5e;">CRITICAL / VERTICAL LEADER</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">Romance &amp; Interpersonal Chemistry</td>
+                                        <td style="text-align: right; font-weight: bold; color: #f43f5e;">EXTREMELY HIGH</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">Comedy &amp; Highly Shareable Skits</td>
+                                        <td style="text-align: right; font-weight: bold; color: #00f2fe;">EXTREMELY HIGH</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">Sports &amp; Action Sequences</td>
+                                        <td style="text-align: right; font-weight: bold; color: #00f2fe;">HIGH VELOCITY</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">True Crime &amp; Mystery Hooks</td>
+                                        <td style="text-align: right; font-weight: bold; color: #8b5cf6;">HIGH RETENTION</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 13 of 35 — Global Benchmarks</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 14: GENRE GAP ANALYSIS -->
+        <div class="slide-container" id="slide14">
+            <h2 class="slide-title">Genre Gap Analysis <span class="category">Opportunities</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-3">
+                    <div style="background: rgba(0, 242, 254, 0.03); border: 1px solid rgba(0, 242, 254, 0.1); border-radius: 12px; padding: 20px;">
+                        <h3 style="font-size: 18px; color: #00f2fe; margin-bottom: 10px;"><i class="fa-solid fa-circle-check" style="margin-right: 8px;"></i> Shahid Strengths</h3>
+                        <ul style="gap: 5px;">
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-teal"></i>Absolute Drama library dominance.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-teal"></i>Deep emotional romance potential.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-teal"></i>Exclusive regional sports rights.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-teal"></i>Arabic-first cultural resonance.</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(244, 63, 94, 0.03); border: 1px solid rgba(244, 63, 94, 0.1); border-radius: 12px; padding: 20px;">
+                        <h3 style="font-size: 18px; color: #f43f5e; margin-bottom: 10px;"><i class="fa-solid fa-circle-xmark" style="margin-right: 8px;"></i> Identified Gaps</h3>
+                        <ul style="gap: 5px;">
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-pink"></i>Underdeveloped comedy shorts pipeline.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-pink"></i>Slow/unoptimized sports crop formats.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-pink"></i>Lack of non-scripted viral hooks.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-arrow-right accent-pink"></i>Predictable editorial selection styles.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: rgba(139, 92, 246, 0.03); border: 1px solid rgba(139, 92, 246, 0.1); border-radius: 12px; padding: 20px;">
+                        <h3 style="font-size: 18px; color: #8b5cf6; margin-bottom: 10px;"><i class="fa-solid fa-lightbulb" style="margin-right: 8px;"></i> Strategic Mandate</h3>
+                        <p style="font-size: 13.5px; line-height: 1.5; color: #cbd5e1; margin-bottom: 10px;">Diversifying into comedy, bite-sized suspense, and structured sports clips will immediately unlock:</p>
+                        <p style="font-size: 13.5px; color: #a78bfa; font-weight: 600;"><i class="fa-solid fa-chart-line" style="margin-right: 8px;"></i> Increased active daily sessions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 14 of 35 — Strategic Portfolio Matrix</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 15: METADATA ANALYSIS -->
+        <div class="slide-container" id="slide15">
+            <h2 class="slide-title">Metadata Analysis <span class="category">The Data Engine</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center;">
+                    <div>
+                        <h3>An Unparalleled Strategic Advantage</h3>
+                        <p>Shahid possesses a highly sophisticated, multi-layered metadata architecture that maps deep qualitative parameters of content. Most major international OTT streaming platforms lack this tier of structural resolution.</p>
+                        <div class="insight-box" style="background: rgba(0, 242, 254, 0.02); border-color: rgba(0, 242, 254, 0.15);">
+                            <h4 style="color: #00f2fe;"><i class="fa-solid fa-network-wired" style="margin-right: 8px;"></i> Realizing Personalized Discovery</h4>
+                            <p style="font-size: 13px;">This structure allows Shahid to move beyond simple "genre" categories into emotional targeting—feeding highly customized short-form assets to audiences based on mood and dynamic behavior.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-weight: 600; color: #a78bfa; margin-bottom: 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Built-in Active Metadata Mapping</p>
+                        <div class="metadata-tag-container">
+                            <span class="meta-tag"><i class="fa-solid fa-clapperboard"></i> Genre Classification</span>
+                            <span class="meta-tag"><i class="fa-solid fa-face-smile"></i> Mood Mapping</span>
+                            <span class="meta-tag"><i class="fa-solid fa-tags"></i> Theme Allocation</span>
+                            <span class="meta-tag"><i class="fa-solid fa-people-arrows"></i> Relation / Context</span>
+                            <span class="meta-tag"><i class="fa-solid fa-comments"></i> Dialect Localization</span>
+                            <span class="meta-tag"><i class="fa-solid fa-user-tag"></i> Key Cast Mapping</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 15 of 35 — Semantic Engine Advantage</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 16: METADATA PROBLEMS -->
+        <div class="slide-container" id="slide16">
+            <h2 class="slide-title">Metadata Gaps <span class="category">Operational Friction</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>The Missing Data Vulnerability</h3>
+                        <p>While the structural schema is world-class, operational compliance is fractured. A large number of active titles are published with incomplete parameters.</p>
+                        <div class="metadata-tag-container" style="margin-top: 20px;">
+                            <span class="meta-tag inactive"><i class="fa-solid fa-triangle-exclamation"></i> Missing Mood Tags</span>
+                            <span class="meta-tag inactive"><i class="fa-solid fa-triangle-exclamation"></i> Missing Theme Markers</span>
+                            <span class="meta-tag inactive"><i class="fa-solid fa-triangle-exclamation"></i> No Cast Affiliation</span>
+                            <span class="meta-tag inactive"><i class="fa-solid fa-triangle-exclamation"></i> Missing Dialect Profiles</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="background: rgba(21, 29, 48, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 12px; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <h4 style="color: #ff823a; font-family: 'Poppins', sans-serif; font-size: 16px; margin-bottom: 8px;"><i class="fa-solid fa-circle-exclamation"></i> Impact &amp; Consequences</h4>
+                            <ul style="gap: 5px;">
+                                <li style="font-size: 13.5px; margin-bottom: 5px;"><strong class="accent-orange">Weak Recommendations:</strong> Algorithms are blind to relationships.</li>
+                                <li style="font-size: 13.5px; margin-bottom: 5px;"><strong class="accent-orange">Failed Discovery:</strong> Unique assets remain invisible to target searches.</li>
+                            </ul>
+                            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; margin-top: 10px; font-weight: 600; font-size: 13px; color: #00f2fe;">
+                                <i class="fa-solid fa-shield-halved"></i> Recommendation: Establish strict mandatory QC gating rules prohibiting publishing without 100% metadata completion.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 16 of 35 — Data Quality Audits</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 17: ROOT CAUSE ANALYSIS -->
+        <div class="slide-container" id="slide17">
+            <h2 class="slide-title">Root Cause Analysis <span class="category">Systemic Friction</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-2" style="gap: 12px;">
+                    <div class="cause-card">
+                        <div class="cause-num">1</div>
+                        <div>
+                            <h4 style="color: #ffffff; font-size: 15px; font-weight: 600; margin-bottom: 4px;">Library Overproduction</h4>
+                            <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0;">Publishing speed is highly incentivized over quality, diluting average viewing counts with unoptimized clips.</p>
+                        </div>
+                    </div>
+                    <div class="cause-card">
+                        <div class="cause-num">2</div>
+                        <div>
+                            <h4 style="color: #ffffff; font-size: 15px; font-weight: 600; margin-bottom: 4px;">Legacy TV-Scene Editing</h4>
+                            <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0;">Editors cut clips like typical linear TV segments rather than applying mobile-first, high-retention techniques.</p>
+                        </div>
+                    </div>
+                    <div class="cause-card">
+                        <div class="cause-num">3</div>
+                        <div>
+                            <h4 style="color: #ffffff; font-size: 15px; font-weight: 600; margin-bottom: 4px;">Weak Hook Execution</h4>
+                            <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0;">Clips lack immediate, aggressive, dynamic openings in the first 2-3 seconds, driving rapid user scrolling.</p>
+                        </div>
+                    </div>
+                    <div class="cause-card">
+                        <div class="cause-num">4</div>
+                        <div>
+                            <h4 style="color: #ffffff; font-size: 15px; font-weight: 600; margin-bottom: 4px;">No Publishing Guidelines</h4>
+                            <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0;">Quality standards vary heavily depending on the individual editor, leading to volatile viewer patterns.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-box" style="margin-top: 10px; padding: 12px 18px;">
+                    <h4 style="color: #ec4899; font-size: 14px;"><i class="fa-solid fa-gears" style="margin-right: 8px;"></i> Root Cause 5: Fractured Platform Conversion Bridge</h4>
+                    <p style="font-size: 12.5px; margin-bottom: 0; color: #94a3b8;">The visual UX/UI fails to offer a compelling, effortless conversion click loop to direct viewers instantly from a preview clip into full-length series plays.</p>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 17 of 35 — Operational Friction Diagnoses</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 18: TIKTOK BENCHMARK -->
+        <div class="slide-container" id="slide18">
+            <h2 class="slide-title">TikTok Benchmark <span class="category">The Algorithm Standard</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>The Dynamics of Domination</h3>
+                        <p>TikTok is the global benchmark for short-form video engagement because its entire loop is designed around retention optimization rather than content volume.</p>
+                        
+                        <div class="grid-2" style="margin-top: 10px;">
+                            <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                <strong style="color: #00f2fe; font-size: 13px; display: block; margin-bottom: 3px;">1. Hyper-Personalization</strong>
+                                <p style="font-size: 12px; color: #94a3b8; margin-bottom: 0;">Every single screen interaction and swipe recalculates user interest instantly.</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                <strong style="color: #00f2fe; font-size: 13px; display: block; margin-bottom: 3px;">2. Immediate Retention Gating</strong>
+                                <p style="font-size: 12px; color: #94a3b8; margin-bottom: 0;">Algorithms strictly analyze first 2 seconds, only routing verified videos upstream.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; justify-content: center;">
+                        <div style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.2); padding: 20px; border-radius: 12px; text-align: center;">
+                            <p style="color: #a78bfa; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 8px; font-size: 13px;">The Session Gap</p>
+                            <div style="display: flex; justify-content: space-around; align-items: center; margin: 10px 0;">
+                                <div>
+                                    <div class="number" style="font-size: 50px;">40-100</div>
+                                    <div class="number-label" style="font-size: 10px;">TikTok Videos / Session</div>
+                                </div>
+                                <div style="color: #64748b; font-size: 20px;"><i class="fa-solid fa-shuffle"></i></div>
+                                <div>
+                                    <div class="number accent-pink" style="font-size: 50px; background: none; -webkit-text-fill-color: initial;">6</div>
+                                    <div class="number-label" style="font-size: 10px; color: #ec4899;">Shahid Shorts / Session</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 18 of 35 — Audience Performance Comparison</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 19: INSTAGRAM & YOUTUBE BENCHMARK -->
+        <div class="slide-container" id="slide19">
+            <h2 class="slide-title">Instagram &amp; YouTube Benchmark <span class="category">Best Practices</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column tiled">
+                    <div>
+                        <h3 style="color: #ec4899; font-size: 20px;"><i class="fa-brands fa-instagram" style="margin-right: 8px;"></i> Instagram Reels</h3>
+                        <ul style="gap: 5px;">
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-check accent-pink"></i><strong>Shareability &amp; Distribution:</strong> UI layout maximizes direct-sharing action loops.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-check accent-pink"></i><strong>Aesthetic Hook Curation:</strong> Hand-curated premium thumbnail selections.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-check accent-pink"></i><strong>Trending Audio Hooks:</strong> Re-engages viewers using highly recognizable sync tracks.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #ff0000; font-size: 20px;"><i class="fa-brands fa-youtube" style="margin-right: 8px;"></i> YouTube Shorts</h3>
+                        <ul style="gap: 5px;">
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-check accent-orange"></i><strong>Interest Adaptation:</strong> Correlates shorts topics directly to long-form watch profiles.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-check accent-orange"></i><strong>Rewatch Factor:</strong> Algorithm awards looping edits without clean visual cuts.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-check accent-orange"></i><strong>Creator Connection:</strong> Direct contextual hyperlinks route viewers back to main uploads.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 19 of 35 — Competitor Audits</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 20: GLOBAL BENCHMARK SUMMARY -->
+        <div class="slide-container" id="slide20">
+            <h2 class="slide-title">Global Summary &amp; Position <span class="category">Strategic Matrix</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center; gap: 20px;">
+                    <div>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Platform</th>
+                                    <th>Dominant Structural Strength</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: bold; color: #ffffff;"><i class="fa-brands fa-tiktok accent-teal" style="margin-right: 8px;"></i> TikTok</td>
+                                    <td style="font-size: 12.5px; color: #cbd5e1;">Addictive real-time personalization engine.</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; color: #ffffff;"><i class="fa-brands fa-instagram accent-pink" style="margin-right: 8px;"></i> Reels</td>
+                                    <td style="font-size: 12.5px; color: #cbd5e1;">Viral aesthetic mapping and rapid sharing.</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; color: #ffffff;"><i class="fa-brands fa-youtube accent-orange" style="margin-right: 8px;"></i> YT Shorts</td>
+                                    <td style="font-size: 12.5px; color: #cbd5e1;">Topic interest optimization and creator conversion.</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; color: #ffffff;"><i class="fa-solid fa-n" style="margin-right: 8px; color: #ff0000;"></i> Netflix</td>
+                                    <td style="font-size: 12.5px; color: #cbd5e1;">Fast laughs designed entirely for app retention.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <div style="background: rgba(21, 29, 48, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 12px;">
+                            <h3 style="font-size: 18px; color: #ffffff; margin-bottom: 8px;"><i class="fa-solid fa-chess-queen accent-teal" style="margin-right: 8px;"></i> Shahid's Competitive Edge</h3>
+                            <p style="font-size: 13px; line-height: 1.5; color: #94a3b8; margin-bottom: 10px;">Shahid is uniquely positioned to combine <strong>Premium OTT storytelling, rich metadata systems, and absolute regional Arabic content leadership</strong>.</p>
+                            
+                            <div style="border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 10px; font-weight: 600; color: #00f2fe; font-size: 12.5px;">
+                                <i class="fa-solid fa-rocket" style="margin-right: 8px;"></i> Next Steps: Transitioning from volume-based publishing to a high-efficiency algorithmic engine.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 20 of 35 — Competitive Position</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 21: STRATEGIC TRANSFORMATION FRAMEWORK -->
+        <div class="slide-container" id="slide21">
+            <h2 class="slide-title">Transformation Framework <span class="category">Strategy</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-4">
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num accent-teal">01</span>
+                            <h3 style="font-size: 16px; margin-bottom: 0;">Content Intel</h3>
+                        </div>
+                        <p style="font-size: 12.5px; color: #94a3b8;">High-impact optimization parameters focusing heavily on:</p>
+                        <ul style="gap: 4px; font-size: 12.5px;">
+                            <li><i class="fa-solid fa-circle-play accent-teal"></i> Ideal Duration</li>
+                            <li><i class="fa-solid fa-film accent-teal"></i> Target Genre</li>
+                            <li><i class="fa-solid fa-fire accent-teal"></i> Hook Structure</li>
+                            <li><i class="fa-solid fa-check-double accent-teal"></i> Title Selection</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num accent-purple">02</span>
+                            <h3 style="font-size: 16px; margin-bottom: 0;">Publishing Rules</h3>
+                        </div>
+                        <p style="font-size: 12.5px; color: #94a3b8;">Refining production standards &amp; workflow gates:</p>
+                        <ul style="gap: 4px; font-size: 12.5px;">
+                            <li><i class="fa-solid fa-clock accent-purple"></i> Smart Timing</li>
+                            <li><i class="fa-solid fa-scroll accent-purple"></i> Core Rules</li>
+                            <li><i class="fa-solid fa-shield-halved accent-purple"></i> Quality Gates</li>
+                            <li><i class="fa-solid fa-database accent-purple"></i> Metadata Audits</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num accent-pink">03</span>
+                            <h3 style="font-size: 16px; margin-bottom: 0;">Brand &amp; Growth</h3>
+                        </div>
+                        <p style="font-size: 12.5px; color: #94a3b8;">Elevating shorts into identity and promotional systems:</p>
+                        <ul style="gap: 4px; font-size: 12.5px;">
+                            <li><i class="fa-solid fa-star accent-pink"></i> Brand Identity</li>
+                            <li><i class="fa-solid fa-bullhorn accent-pink"></i> Show Hype</li>
+                            <li><i class="fa-solid fa-tv accent-pink"></i> Rebrand Catalog</li>
+                            <li><i class="fa-solid fa-share-nodes accent-pink"></i> Viral Loops</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <span class="pillar-num accent-orange">04</span>
+                            <h3 style="font-size: 16px; margin-bottom: 0;">Product Experience</h3>
+                        </div>
+                        <p style="font-size: 12.5px; color: #94a3b8;">Upgrading platform navigation, feed algorithms:</p>
+                        <ul style="gap: 4px; font-size: 12.5px;">
+                            <li><i class="fa-solid fa-compass accent-orange"></i> Dedicated Feed</li>
+                            <li><i class="fa-solid fa-sliders accent-orange"></i> Mood Carousels</li>
+                            <li><i class="fa-solid fa-shuffle accent-orange"></i> Recommendation</li>
+                            <li><i class="fa-solid fa-circle-check accent-orange"></i> VOD Bridging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 21 of 35 — Strategic Pillars</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 22: PILLAR 1 - DURATION STRATEGY -->
+        <div class="slide-container" id="slide22">
+            <h2 class="slide-title">Pillar 1: Duration Strategy <span class="category">Engagement</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>The Durations Are Too Long</h3>
+                        <p>Currently, <strong>44.64%</strong> of Shahid’s shorts fall in the 1–3 minute bracket, with the absolute largest volume in the 1–1.5 minute range.</p>
+                        <p>This runs completely counter to global short-form user expectations, resulting in massive audience drop-off and lower session depth.</p>
+                        <div class="insight-box" style="border-left: 4px solid #00f2fe; background: rgba(0,242,254,0.02);">
+                            <h4 style="color:#00f2fe;"><i class="fa-solid fa-bolt"></i> Predicted Impact</h4>
+                            <p style="font-size: 13px;">Dropping duration to target levels will instantly trigger higher completion metrics, better recommendation ranking velocity, and more shorts consumed per session.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="table-layout" style="margin-bottom: 15px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Genre Segment</th>
+                                        <th style="text-align: right;">Target Ideal Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sports Highlights</strong></td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">8 – 20 sec</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Comedy Cuts / Skits</strong></td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">10 – 25 sec</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Romance / Chemistry</strong></td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">20 – 35 sec</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Drama Highlights</strong></td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">25 – 45 sec</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Talk Shows / Podcasts</strong></td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">20 – 40 sec</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 22 of 35 — Optimization Framework</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 23: PILLAR 1 - GENRE STRATEGY -->
+        <div class="slide-container" id="slide23">
+            <h2 class="slide-title">Pillar 1: Genre Strategy <span class="category">Content Scorecard</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-3">
+                    <div style="background: rgba(0, 242, 254, 0.03); border: 1px solid rgba(0, 242, 254, 0.15); border-radius: 12px; padding: 22px;">
+                        <span style="font-weight:bold; text-transform:uppercase; color:#00f2fe; font-size:12px; letter-spacing:1px; display:block; margin-bottom:10px;">Tier A: Maximum Support</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Drama, Romance, Comedy, Sports</h3>
+                        <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">These formats drive deep emotional engagement, instant adrenaline, and immediate user click-backs. Invest heavily in localized talent scenes, sports highlight loops, and high-chemistry drama hooks.</p>
+                    </div>
+
+                    <div style="background: rgba(139, 92, 246, 0.03); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 12px; padding: 22px;">
+                        <span style="font-weight:bold; text-transform:uppercase; color:#a78bfa; font-size:12px; letter-spacing:1px; display:block; margin-bottom:10px;">Tier B: Tactical Support</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Cooking, Talk Shows, Interviews</h3>
+                        <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">Moderate audience density. Use tactically for daytime discovery and specific demographic cohorts (e.g., cooking highlights during Ramadan). Focus on structured recipe steps or highly controversial guest replies.</p>
+                    </div>
+
+                    <div style="background: rgba(244, 63, 94, 0.03); border: 1px solid rgba(244, 63, 94, 0.15); border-radius: 12px; padding: 22px;">
+                        <span style="font-weight:bold; text-transform:uppercase; color:#f43f5e; font-size:12px; letter-spacing:1px; display:block; margin-bottom:10px;">Tier C: Minimum Support</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Low-Performing Categories</h3>
+                        <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">Review performance thoroughly and minimize effort. Cut slow, unformatted news releases or direct linear TV feeds that lack native vertical framing. Direct saved capacity to high-performing Tier A niches.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 23 of 35 — Portfolio Restructuring</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 24: PILLAR 1 - HOOK BIBLE -->
+        <div class="slide-container" id="slide24">
+            <h2 class="slide-title">Pillar 1: The Hook Bible <span class="category">First 3 Seconds</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-4">
+                    <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 8px;">
+                        <div class="accent-purple" style="font-size: 24px;"><i class="fa-solid fa-masks-theater"></i></div>
+                        <h3 style="font-size: 16px; margin-bottom: 4px;">Drama Hooks</h3>
+                        <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0; line-height: 1.4;">Never build context slowly. Start immediately with high-stress conflict points: the face slap, the crying scream, a massive reveal, or a highly dramatic silent betrayal frame.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 8px;">
+                        <div class="accent-pink" style="font-size: 24px;"><i class="fa-solid fa-heart"></i></div>
+                        <h3 style="font-size: 16px; margin-bottom: 4px;">Romance Hooks</h3>
+                        <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0; line-height: 1.4;">Open on immediate, intense eye contact, romantic dialogues, tearful rejections, or deeply relatable relationship milestones.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 8px;">
+                        <div class="accent-teal" style="font-size: 24px;"><i class="fa-solid fa-face-laugh-squint"></i></div>
+                        <h3 style="font-size: 16px; margin-bottom: 4px;">Comedy Hooks</h3>
+                        <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0; line-height: 1.4;">Cut directly to the joke punchline or a hilarious reaction frame. Do not setup the storyline. Re-engage context afterward using on-screen text overlays.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 8px;">
+                        <div class="accent-orange" style="font-size: 24px;"><i class="fa-solid fa-volleyball"></i></div>
+                        <h3 style="font-size: 16px; margin-bottom: 4px;">Sports Hooks</h3>
+                        <p style="font-size: 12.5px; color: #94a3b8; margin-bottom: 0; line-height: 1.4;">Hook with immediate goals, near-miss action, crazy skill moves, or extreme crowd/coach reactions within the very first frame of video playback.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 24 of 35 — Creative Production Guidelines</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 25: PILLAR 2 - BEST PUBLISHING TIMES -->
+        <div class="slide-container" id="slide25">
+            <h2 class="slide-title">Pillar 2: Optimized Publishing Times <span class="category">Scheduling</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>Early Engagement Velocity</h3>
+                        <p>To win recommendation algorithms, shorts must gain strong view-through velocity immediately upon release.</p>
+                        <p>We recommend establishing isolated, market-specific scheduling configurations using continuous multi-variant testing.</p>
+                        <div class="insight-box" style="margin-top: 15px;">
+                            <h4>Geographical Target Markets</h4>
+                            <p style="font-size: 13px; color: #fff;"><i class="fa-solid fa-earth-africa accent-teal" style="margin-right:8px;"></i> Saudi Arabia (KSA) | UAE | Egypt (EG)</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="table-layout">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Target Window</th>
+                                        <th>Primary Content Focus / Objective</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">12:00 PM – 2:00 PM</td>
+                                        <td><strong>Lunch Hour Scroll</strong> — Quick comedy, sports, light-hearted clips.</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">4:00 PM – 6:00 PM</td>
+                                        <td><strong>The Commute</strong> — Action clips, trending music tags, quick catch-ups.</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">8:00 PM – 11:00 PM</td>
+                                        <td><strong>Prime Entertainment</strong> — Deep drama conflicts, emotional romance plots.</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; color: #ffffff;">12:00 AM – 1:00 AM</td>
+                                        <td><strong>Late-Night Scroll</strong> — Romance storylines, mystery clips, deeper gems.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 25 of 35 — Platform Publishing Grid</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 26: PILLAR 2 - QUALITY > QUANTITY -->
+        <div class="slide-container" id="slide26">
+            <h2 class="slide-title">Pillar 2: Quality Over Quantity <span class="category">Production Pivot</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column highlight-numbers-layout">
+                    <div>
+                        <div class="number accent-pink" style="background: none; -webkit-text-fill-color: initial;">50</div>
+                        <div class="number-label" style="color: #ec4899;">Excellent Shorts</div>
+                        <div style="font-size: 24px; color: #64748b; margin: 10px 0;"><i class="fa-solid fa-greater-than"></i></div>
+                        <div class="number accent-teal" style="background: none; -webkit-text-fill-color: initial; font-size: 50px;">500</div>
+                        <div class="number-label" style="font-size: 11px; color: #00f2fe;">Average Standard Clips</div>
+                    </div>
+                    <div>
+                        <h3>The Strategic Paradigm Shift</h3>
+                        <p>Our core data proves that sheer catalog volume does not convert into viewer retention. High-performing winner cards generate almost all system metrics.</p>
+                        <div class="insight-box" style="margin-top: 15px; border-left: 4px solid #8b5cf6;">
+                            <h4 style="color:#a78bfa;">Stop Diluting The Feed</h4>
+                            <p style="font-size: 13px;">Flooding the network with flat, unoptimized clips confuses the algorithm, reduces user patience, and hides high-performing strategic titles.</p>
+                        </div>
+                        <p style="margin-top: 15px; font-weight: 600; color: #ffffff;">New Operational Command: Prioritize editing time on structural hooks, curated thumbnails, and conversion link optimization.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 26 of 35 — Editorial Priorities</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 27: PILLAR 2 - PUBLISHING RULES -->
+        <div class="slide-container" id="slide27">
+            <h2 class="slide-title">Pillar 2: Mandated Gating Rules <span class="category">QC Policy</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-2" style="gap: 15px;">
+                    <div style="background: rgba(21, 29, 48, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 20px;">
+                        <h3 style="font-size: 18px; margin-bottom: 12px; color: #00f2fe;"><i class="fa-solid fa-circle-exclamation" style="margin-right: 8px;"></i> The Gate Rules (1 - 4)</h3>
+                        <ul style="gap: 8px;">
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-teal"></i><strong>Rule 1: Hook Compliance</strong> — High-impact hook scene within first 2 seconds.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-teal"></i><strong>Rule 2: Customized Thumbnail</strong> — First frame is hand-selected and branded.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-teal"></i><strong>Rule 3: Engaging Headline</strong> — High-energy, contextual title overlays.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-teal"></i><strong>Rule 4: Ideal Duration</strong> — Must strictly align with target genre specifications.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: rgba(21, 29, 48, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 20px;">
+                        <h3 style="font-size: 18px; margin-bottom: 12px; color: #a78bfa;"><i class="fa-solid fa-circle-exclamation" style="margin-right: 8px;"></i> The Gate Rules (5 - 7)</h3>
+                        <ul style="gap: 8px;">
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-purple"></i><strong>Rule 5: Complete Metadata</strong> — Must have mood, cast, theme, and dialect tags.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-purple"></i><strong>Rule 6: CTA Link Integration</strong> — Complete functional deep link back to full show.</li>
+                            <li style="font-size: 13.5px;"><i class="fa-solid fa-square-check accent-purple"></i><strong>Rule 7: Tactical Title Alignment</strong> — Belongs directly to an active marketing campaign.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 27 of 35 — Compliance Checklist</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 28: PILLAR 3 - SHAHID BRAND IDENTITY -->
+        <div class="slide-container" id="slide28">
+            <h2 class="slide-title">Pillar 3: Brand Identity Pivot <span class="category">Brand Strategy</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column highlight-numbers-layout">
+                    <div>
+                        <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 5px;">Today's Visual Status</p>
+                        <h3 style="color:#f43f5e; font-size: 32px; font-weight:700;">Simple Clip Archive</h3>
+                        <div style="font-size: 24px; color: #64748b; margin: 15px 0;"><i class="fa-solid fa-arrow-down-long"></i></div>
+                        <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 5px;">The Strategic Target</p>
+                        <h3 class="title-gradient" style="font-size: 32px; font-weight:800; font-family:'Poppins', sans-serif;">Home of Arabic Shorts</h3>
+                    </div>
+                    <div>
+                        <h3>Designing the Brand Ecosystem</h3>
+                        <p>Rather than feeling like an afterthought archive of random linear television cuts, Shahid Shorts must establish a premium, branded signature look.</p>
+                        <div class="insight-box" style="margin-top: 15px;">
+                            <h4>Brand Guidelines:</h4>
+                            <p style="font-size: 13px; margin-bottom: 0;">1. Dynamic, animated intro templates (under 0.5s)<br>2. Consistent, premium brand color watermarks<br>3. Cohesive typography treatment across all vertical captions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 28 of 35 — Visual Guidelines</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 29: PILLAR 3 - BRANDED CAROUSELS -->
+        <div class="slide-container" id="slide29">
+            <h2 class="slide-title">Pillar 3: Curated Mood Carousels <span class="category">Brand Identity</span></h2>
+            
+            <div class="content-area">
+                <div class="grid-3" style="margin-bottom: 10px;">
+                    <div class="tile" style="padding: 18px;">
+                        <div class="icon"><i class="fa-solid fa-fire accent-pink"></i></div>
+                        <h3 style="font-size:16px;">Trending Now</h3>
+                        <p style="font-size:12.5px;">Real-time high velocity shorts. Feeds off current organic system momentum.</p>
+                    </div>
+                    <div class="tile" style="padding: 18px;">
+                        <div class="icon"><i class="fa-solid fa-hourglass-start accent-teal"></i></div>
+                        <h3 style="font-size:16px;">Coming Soon</h3>
+                        <p style="font-size:12.5px;">Exclusives, previews, behind-the-scenes, and teasers for upcoming releases.</p>
+                    </div>
+                    <div class="tile" style="padding: 18px;">
+                        <div class="icon"><i class="fa-solid fa-heart-crack accent-purple"></i></div>
+                        <h3 style="font-size:16px;">Love &amp; Betrayal</h3>
+                        <p style="font-size:12.5px;">Highly emotional scenes mapping relationships, drama conflicts, and twists.</p>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="tile" style="padding: 18px; flex-direction: row; gap: 15px; align-items: center;">
+                        <div class="icon" style="margin-bottom:0; flex-shrink: 0;"><i class="fa-solid fa-circle-play accent-orange"></i></div>
+                        <div>
+                            <h3 style="font-size:16px; margin-bottom: 4px;">Football Heat</h3>
+                            <p style="font-size:12.5px; margin-bottom: 0;">Instant sports actions, near-misses, beautiful goals, and extreme bench/coach reactions.</p>
+                        </div>
+                    </div>
+                    <div class="tile" style="padding: 18px; flex-direction: row; gap: 15px; align-items: center;">
+                        <div class="icon" style="margin-bottom:0; flex-shrink: 0;"><i class="fa-solid fa-gem accent-teal"></i></div>
+                        <div>
+                            <h3 style="font-size:16px; margin-bottom: 4px;">Hidden Gems</h3>
+                            <p style="font-size:12.5px; margin-bottom: 0;">Rebranding and driving organic discovery for classic, older catalog deep titles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 29 of 35 — Playlist Curation</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 30: PILLAR 3 - COMING SOON STRATEGY -->
+        <div class="slide-container" id="slide30">
+            <h2 class="slide-title">Pillar 3: Coming Soon Marketing Funnel <span class="category">Brand Strategy</span></h2>
+            
+            <div class="content-area">
+                <p style="margin-bottom: 15px;">Driving strategic pre-release anticipation metrics for tentpole titles (e.g., <strong>Momken, Ward Ala Foll Wa Yasmeen, Hob Aa Waraq, El Set</strong>) using a targeted short-form timeline funnel.</p>
+                <div class="timeline-container">
+                    <div class="timeline-step">
+                        <strong style="color: #00f2fe; font-size: 14px; display: block; margin-bottom: 6px; margin-top: 5px;">T-14 Days: The Spark</strong>
+                        <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.4;">Release highly mysterious, short visual teasers (under 15s) focusing entirely on high-impact visual elements or dramatic soundscapes.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <strong style="color: #8b5cf6; font-size: 14px; display: block; margin-bottom: 6px; margin-top: 5px;">T-7 Days: The Hype</strong>
+                        <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.4;">Launch structured promotional character teasers, behind-the-scenes moments, and key dramatic lines targeting emotional cast fans.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <strong style="color: #ec4899; font-size: 14px; display: block; margin-bottom: 6px; margin-top: 5px;">T-3 to Launch: Drive Action</strong>
+                        <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.4;">Deploy daily countdown promos with strong, active click-to-play conversion buttons linking directly to the main show page.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 30 of 35 — Release Promotion Workflow</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 31: PILLAR 4 - SHORTS HOMEPAGE -->
+        <div class="slide-container" id="slide31">
+            <h2 class="slide-title">Pillar 4: Structured Landing Feed <span class="category">UX / Product</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>From Random Scroll to Structured Discovery</h3>
+                        <p>Instead of presenting a single, endless vertical chronological dump, we recommend designing a dedicated, structured Shorts Homepage.</p>
+                        <p>This allows viewers to browse content based on distinct mood parameters, genres, or thematic buckets, significantly driving session duration and click-through metrics.</p>
+                    </div>
+                    <div>
+                        <div style="background: rgba(21, 29, 48, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); padding: 22px; border-radius: 12px;">
+                            <h4 style="color:#00f2fe; font-family:'Poppins', sans-serif; font-size:16px; margin-bottom: 10px;"><i class="fa-solid fa-layer-group"></i> Landing Carousels Architecture:</h4>
+                            <ul style="gap: 6px;">
+                                <li style="font-size:13px;"><i class="fa-solid fa-chevron-right accent-teal"></i><strong>Trending Now Feed</strong></li>
+                                <li style="font-size:13px;"><i class="fa-solid fa-chevron-right accent-teal"></i><strong>Drama Tension Zone</strong></li>
+                                <li style="font-size:13px;"><i class="fa-solid fa-chevron-right accent-teal"></i><strong>Exclusive Sports Cuts</strong></li>
+                                <li style="font-size:13px;"><i class="fa-solid fa-chevron-right accent-teal"></i><strong>Editor's Highly Curated Picks</strong></li>
+                                <li style="font-size:13px;"><i class="fa-solid fa-chevron-right accent-teal"></i><strong>Coming Soon Countdown Zone</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 31 of 35 — User Experience Wireframe</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 32: TITLE INVESTMENT STRATEGY -->
+        <div class="slide-container" id="slide32">
+            <h2 class="slide-title">Title Investment Strategy <span class="category">Execution</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column tiled">
+                    <div>
+                        <h3>Optimize Production Capacities</h3>
+                        <p>Not all titles deserve equal short-form support. We must establish a clear performance scorecard to dictate editing investments.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-trophy accent-teal"></i><strong>Tier A (High View + High Convert):</strong> Maximized investment, high volume production, exclusive character promos.</li>
+                            <li><i class="fa-solid fa-scale-balanced accent-purple"></i><strong>Tier B (Moderate Performance):</strong> Constant test &amp; optimize, medium-volume output, review hooks.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>The Mandatory Review Rule</h3>
+                        <div style="background: rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.15); border-radius: 12px; padding: 20px;">
+                            <h4 style="color: #f43f5e; margin-bottom: 8px;"><i class="fa-solid fa-triangle-exclamation"></i> Low Performance Guardrail</h4>
+                            <p style="font-size: 13px; line-height: 1.5; color: #cbd5e1; margin-bottom: 0;"><strong>Rule:</strong> If any specific title has more than <strong>20 published shorts</strong> but maintains a mean average viewership of <strong>under 100 views</strong>: Production must be immediately paused and subjected to a mandatory strategic review.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 32 of 35 — Performance Stop-Loss Rules</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 33: TITLE SELECTION FRAMEWORK -->
+        <div class="slide-container" id="slide33">
+            <h2 class="slide-title">Title Selection Scorecard <span class="category">Execution</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column">
+                    <div>
+                        <h3>Systematic Priority Scoring</h3>
+                        <p>Before launching expensive post-production runs for any title, the catalog editor must compute a standardized <strong>Title Priority Score (Max 100 points)</strong>.</p>
+                        <p>This systematic method ensures resources are prioritized for content that naturally translates to viral, conversion-rich short-form assets.</p>
+                    </div>
+                    <div>
+                        <div class="table-layout">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Scoring Factor</th>
+                                        <th style="text-align: right;">Weight</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Business Priority</strong> (Marketing focus, tentpole status)</td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">20 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Historical Genre Performance</strong> (Category averages)</td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">20 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Emotional Scene Density</strong> (High tension, dramatic twists)</td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">20 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Audience Genre Demand</strong> (Dynamic viewer trends)</td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">15 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Virality Potential</strong> (Meme factor, cast clout)</td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">15 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Conversion Viability</strong> (Storyline cliffhangers)</td>
+                                        <td class="metric-val accent-teal" style="text-align: right;">10 %</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 33 of 35 — Weighted Scorecard</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 34: NEW KPIS & 90-DAY ROADMAP -->
+        <div class="slide-container" id="slide34">
+            <h2 class="slide-title">New KPIs &amp; 90-Day Roadmap <span class="category">Execution</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="gap: 20px;">
+                    <div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;"><i class="fa-solid fa-arrows-rotate accent-teal"></i> The Metric Evolution</h3>
+                        <div style="background: rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.15); border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                            <span style="font-size:11px; text-transform:uppercase; color:#f43f5e; font-weight:700; display:block; margin-bottom:3px;">Stop Measuring:</span>
+                            <span style="font-size:13.5px; color:#f1f5f9; font-weight:600;">Shorts published per day (Raw volume metrics)</span>
+                        </div>
+                        <div style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.15); border-radius: 8px; padding: 12px;">
+                            <span style="font-size:11px; text-transform:uppercase; color:#00f2fe; font-weight:700; display:block; margin-bottom:3px;">Start Measuring:</span>
+                            <span style="font-size:13.5px; color:#f1f5f9; font-weight:600;">Completion Rate | CTR | Shorts per Session | VOD Conversion Rate | Tier A Content Share %</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;"><i class="fa-solid fa-calendar-days accent-purple"></i> The 90-Day Rollout Plan</h3>
+                        <ul style="gap: 5px; font-size: 13px;">
+                            <li style="margin-bottom:6px;"><i class="fa-solid fa-circle-notch accent-purple" style="margin-top: 2px;"></i><strong>Month 1: Policy &amp; Tool Audit</strong><br>Establish publishing gate filters, finalize the Hook Bible, clean missing metadata logs.</li>
+                            <li style="margin-bottom:6px;"><i class="fa-solid fa-circle-notch accent-purple" style="margin-top: 2px;"></i><strong>Month 2: Tactical Pilot Phase</strong><br>Test target durations across 30 selected shows; execute scheduling tests across UAE/KSA.</li>
+                            <li><i class="fa-solid fa-circle-notch accent-purple" style="margin-top: 2px;"></i><strong>Month 3: Full Scaled Rollout</strong><br>Deploy mandatory metadata checks, update UI homepages, finalize tracking dashboards.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Section 34 of 35 — Implementation Timelines</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 35: FINAL VISION -->
+        <div class="slide-container" id="slide35">
+            <h2 class="slide-title">The Final Vision <span class="category">Target Goals</span></h2>
+            
+            <div class="content-area">
+                <div class="two-column" style="align-items: center;">
+                    <div>
+                        <div class="table-layout">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Performance Metric</th>
+                                        <th>Current Baseline</th>
+                                        <th style="color: #00f2fe;">6-Month Target</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Shorts / Session</strong></td>
+                                        <td>6.0</td>
+                                        <td style="color: #00f2fe; font-weight: bold;">10.0 – 12.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Active Session Duration</strong></td>
+                                        <td>72.5 seconds</td>
+                                        <td style="color: #00f2fe; font-weight: bold;">150.0 – 200.0 sec</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Click-Through Conversion (CTR)</strong></td>
+                                        <td>0.77 %</td>
+                                        <td style="color: #00f2fe; font-weight: bold;">2.00 – 4.00 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Completion Rate</strong></td>
+                                        <td>Unoptimized</td>
+                                        <td style="color: #00f2fe; font-weight: bold;">+ 20.00 – 40.00 %</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>VOD Conversion Play Rate</strong></td>
+                                        <td>Weak Funnel</td>
+                                        <td style="color: #00f2fe; font-weight: bold;">+ 15.00 – 30.00 %</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="title-gradient" style="font-size: 28px; font-weight:800;">Business Growth Engine</h3>
+                        <p style="font-size: 15px; line-height: 1.6;">Shahid Shorts will no longer operate as a basic clip gallery.</p>
+                        <p style="font-size: 15px; line-height: 1.6; font-weight: bold; color: #ffffff; margin-bottom: 0;">The future is about publishing smarter, identifying high-performing winners faster, and translating short-form engagement into long-form business value.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <span>Final Strategic Outlook</span>
+                <span class="brand-marker">Shahid Shorts 360</span>
+            </div>
+        </div>
+
+    </div>
+
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Data for charts
-            const topProfilesData = [
-                { title: 'Leyla', clips: 108, views: 1283406, watchedClicks: 19508 },
-                { title: 'Fareed Season 3', clips: 39, views: 325314, watchedClicks: 5005 },
-                { title: 'Zawja Waheda La Takfi Season 1', clips: 30, views: 135782, watchedClicks: 997 },
-                { title: 'Al Ameel', clips: 39, views: 114719, watchedClicks: 1373 },
-                { title: 'Qalam Rasas Season 1', clips: 19, views: 113806, watchedClicks: 804 },
-                { title: 'Min Share’ Al Haram Ela... Season 1', clips: 52, views: 107690, watchedClicks: 760 },
-                { title: 'Kollona Iyal Qrayya', clips: 32, views: 90011, watchedClicks: 462 },
-                { title: 'Haq Arab Season 1', clips: 15, views: 88055, watchedClicks: 520 },
-                { title: 'Al Qadar', clips: 44, views: 86075, watchedClicks: 600 },
-                { title: 'Banat Al Thanawi', clips: 38, views: 74535, watchedClicks: 682 },
-            ];
+        // Total count of slides/sections
+        const TOTAL_SLIDES = 35;
 
-            const bottomProfilesData = [
-                { title: "Ragel We Set Settat Season 1", clips: 30, views: 13708, watchedClicks: 154 },
-                { title: "Wlad Badee'a Season 1", clips: 32, views: 13158, watchedClicks: 82 },
-                { title: "Top Chef Season 8", clips: 5, views: 11421, watchedClicks: 118 },
-                { title: "Horouj", clips: 13, views: 11400, watchedClicks: 113 },
-                { title: "The Master", clips: 12, views: 9590, watchedClicks: 94 },
-                { title: "Gamgoum Wa Bimbim: Al Sharika Al Almaniya Li Mokafahat Al Khawareq", clips: 5, views: 4657, watchedClicks: 64 },
-                { title: "Taj", clips: 5, views: 2992, watchedClicks: 11 },
-                { title: "Tash: Al Awda Season 19", clips: 16, views: 2108, watchedClicks: 14 },
-                { title: "El Atawla", clips: 3, views: 1805, watchedClicks: 48 },
-                { title: "Aa Amal Season 1", clips: 3, views: 542, watchedClicks: 7 },
-            ];
+        // Slide Title Mapping for Dropdown Jump Selector
+        const slideTitles = [
+            "1. Title Page - Shahid Shorts 360",
+            "2. Project Objective & Scope",
+            "3. Why Shorts Matter for OTT",
+            "4. Executive Summary Findings",
+            "5. Current Audit Dataset Overview",
+            "6. Inventory Analysis (Volume)",
+            "7. The Overproduction Problem",
+            "8. Winner Traffic Concentration",
+            "9. Duration Analysis (Clips vs Native)",
+            "10. Session Attention Mechanics",
+            "11. Click-Through Rate (CTR) Audit",
+            "12. Genre Performance - Shahid VIP",
+            "13. Genre Performance - Global Benchmarks",
+            "14. Genre Gap Opportunity Map",
+            "15. The Metadata Advantage Architecture",
+            "16. Missing Metadata Problem Audit",
+            "17. The 5 Strategic Root Causes",
+            "18. TikTok Engagement Benchmarks",
+            "19. Reels & YT Shorts Best Practices",
+            "20. Global Benchmark Summary Grid",
+            "21. The 4 Strategic Transformation Pillars",
+            "22. Pillar 1: Targeted Duration Rules",
+            "23. Pillar 1: Genre Scorecard Strategy",
+            "24. Pillar 1: The First-3-Seconds Bible",
+            "25. Pillar 2: Optimized Publishing Times",
+            "26. Pillar 2: Quality over Quantity",
+            "27. Pillar 2: Mandatory QC Gate Rules",
+            "28. Pillar 3: Brand Identity Pivot",
+            "29. Pillar 3: Curated Mood Carousels",
+            "30. Pillar 3: Coming Soon Timeline Funnel",
+            "31. Pillar 4: Dedicated Shorts Homepage",
+            "32. Title Investment Stop-Loss Rules",
+            "33. Title Selection Selection Weighting",
+            "34. Metric Evolution & 90-Day Roadmap",
+            "35. Final Vision & Business Targets"
+        ];
 
+        // Populate drop-down selector programmatically
+        const selector = document.getElementById('slideSelector');
+        for (let i = 1; i <= TOTAL_SLIDES; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = slideTitles[i - 1];
+            selector.appendChild(option);
+        }
 
-            // Chart 1: Top 10 Profiles by Total Views
-            const topViewsData = {
-                labels: topProfilesData.map(p => p.title),
-                datasets: [{
-                    label: 'Total Views',
-                    data: topProfilesData.map(p => p.views),
-                    backgroundColor: 'rgba(79, 70, 229, 0.8)',
-                    borderColor: 'rgb(79, 70, 229)',
-                    borderWidth: 1
-                }]
-            };
-            
-            // New Chart: Bottom 10 Profiles by Total Views
-            const bottomViewsData = {
-                labels: bottomProfilesData.map(p => p.title),
-                datasets: [{
-                    label: 'Total Views',
-                    data: bottomProfilesData.map(p => p.views),
-                    backgroundColor: 'rgba(239, 68, 68, 0.8)', // Using a red color for the bottom profiles
-                    borderColor: 'rgb(239, 68, 68)',
-                    borderWidth: 1
-                }]
-            };
-
-            // Chart 2: Average Views Per Clip
-            const avgViewsData = {
-                labels: topProfilesData.map(p => p.title),
-                datasets: [{
-                    label: 'Average Views per Clip',
-                    data: topProfilesData.map(p => Math.round(p.views / p.clips)),
-                    backgroundColor: 'rgba(5, 150, 105, 0.8)',
-                    borderColor: 'rgb(5, 150, 105)',
-                    borderWidth: 1
-                }]
-            };
-
-            // Chart 3: Top 10 Profiles by Watched Clicks
-            const watchedClicksData = {
-                labels: topProfilesData.map(p => p.title),
-                datasets: [{
-                    label: 'Watched Clicks',
-                    data: topProfilesData.map(p => p.watchedClicks),
-                    backgroundColor: 'rgba(245, 158, 11, 0.8)',
-                    borderColor: 'rgb(245, 158, 11)',
-                    borderWidth: 1
-                }]
-            };
-            
-            // Common chart configuration for vertical bar charts
-            const verticalBarChartConfig = (data) => ({
-                type: 'bar',
-                data: data,
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            display: false,
-                        },
-                        title: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.y !== null) {
-                                        label += context.parsed.y.toLocaleString();
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value, index, values) {
-                                    if (value >= 1000) {
-                                        return (value / 1000).toLocaleString() + 'k';
-                                    }
-                                    return value.toLocaleString();
-                                }
-                            }
-                        }
-                    },
-                },
-            });
-            
-            // Render the charts with checks to prevent the error
-            const topViewsCtx = document.getElementById('topViewsChart');
-            if (topViewsCtx) {
-                new Chart(topViewsCtx, verticalBarChartConfig(topViewsData));
+        // Jump/Scroll directly to slide element by ID
+        function jumpToSlide(index) {
+            index = parseInt(index);
+            const targetElement = document.getElementById(`slide${index}`);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
+        }
+
+        // ScrollSpy and Progress Bar implementation
+        const progressBar = document.getElementById('progressBar');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
             
-            const bottomViewsCtx = document.getElementById('bottomViewsChart');
-            if (bottomViewsCtx) {
-                new Chart(bottomViewsCtx, verticalBarChartConfig(bottomViewsData));
-            }
+            // Calculate and display dynamic scroll progress
+            const scrollPercentage = (scrollPosition / (documentHeight - windowHeight)) * 100;
+            progressBar.style.width = `${scrollPercentage}%`;
 
-            const avgViewsCtx = document.getElementById('avgViewsChart');
-            if (avgViewsCtx) {
-                new Chart(avgViewsCtx, verticalBarChartConfig(avgViewsData));
+            // Identify active section and highlight inside dropdown
+            let activeSlide = 1;
+            // Scan each section from the end to find the topmost one currently in view
+            for (let i = 1; i <= TOTAL_SLIDES; i++) {
+                const el = document.getElementById(`slide${i}`);
+                if (el) {
+                    const rect = el.getBoundingClientRect();
+                    // If the section is near or above the middle of viewport
+                    if (rect.top <= (windowHeight / 3)) {
+                        activeSlide = i;
+                    }
+                }
             }
-
-            const watchedClicksCtx = document.getElementById('watchedClicksChart');
-            if (watchedClicksCtx) {
-                new Chart(watchedClicksCtx, verticalBarChartConfig(watchedClicksData));
-            }
+            selector.value = activeSlide;
         });
     </script>
 </body>
